@@ -1,5 +1,6 @@
 export const profile = {
-  name: 'Boyang Chen',
+  name: 'Boyang (Jerry) Chen',
+  publicationName: 'Boyang Chen',
   introduction: "I'm a senior at UCI studying mechanical engineering and math.",
   biography: [
     [
@@ -35,7 +36,7 @@ export const profile = {
     ],
   ],
   portrait: 'media/homepage_portrait.jpg',
-  portraitAlt: 'Boyang Chen portrait',
+  portraitAlt: 'Boyang (Jerry) Chen portrait',
   updated: '13 March 2026',
 };
 

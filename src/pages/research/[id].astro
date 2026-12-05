@@ -41,7 +41,7 @@ const DetailImageWrapper = entry.data.detailImageLink ? 'a' : 'div';
         {entry.data.authors.map((author, index) => (
           <>
             {index > 0 && ', '}
-            {author === profile.name ? <strong>{author}</strong> : author}
+            {author === profile.publicationName ? <strong>{author}</strong> : author}
           </>
         ))}
       </p>

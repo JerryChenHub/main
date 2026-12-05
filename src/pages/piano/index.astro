@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { profile } from '../../data/site';
 
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path}`;
@@ -21,7 +22,7 @@ const performances = [
 
 <SiteLayout
   title="Some Favorite Pieces"
-  description="Piano performances by Boyang Chen, featuring Chopin and The Phantom of the Opera."
+  description={`Piano performances by ${profile.name}, featuring Chopin and The Phantom of the Opera.`}
   image="media/piano/fantaisie_impromptu.jpg"
   showBrand={false}
   showFooter={false}
@@ -43,7 +44,7 @@ const performances = [
             poster={withBase(`media/piano/${piece.id}.jpg${piece.id === 'fantaisie_impromptu' ? '?v=3' : ''}`)}
             width="1280"
             height="720"
-            aria-label={`${piece.title}, performed by Boyang Chen, with a following score`}
+            aria-label={`${piece.title}, performed by ${profile.name}, with a following score`}
           >
             <source src={withBase(`media/piano/${piece.id}.mp4${piece.id === 'fantaisie_impromptu' ? '?v=3' : ''}`)} type="video/mp4" />
             <p>Your browser cannot play this video. <a href={withBase(`media/piano/${piece.id}.mp4${piece.id === 'fantaisie_impromptu' ? '?v=3' : ''}`)}>Open the performance</a>.</p>
