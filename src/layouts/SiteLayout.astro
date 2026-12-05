@@ -28,6 +28,8 @@ const socialImage = new URL(withBase(image ?? profile.portrait), Astro.site);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" sizes="96x96" href={withBase('favicon.png')} />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href={withBase('favicon.ico')} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />

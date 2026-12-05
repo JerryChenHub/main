@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Boyang Chen</title>
+  <rect width="64" height="64" rx="14" fill="#234f6d"/>
+  <g fill="none" stroke="#fbfbf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 18h9c10 0 10 14 0 14h-9m9 0c11 0 11 14 0 14h-9V18"/>
+    <path d="M52 21c-3-3-6-4-9-3-9 2-9 26 0 28 3 1 6 0 9-3"/>
+  </g>
+</svg>
