@@ -396,8 +396,16 @@ h1 {
 .nasa-figure img {
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
-  border-radius: 3px;
+}
+
+.nasa-contribution-part .nasa-figure > a {
+  display: block;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+.nasa-contribution-part .nasa-figure img {
+  max-width: none;
 }
 
 .nasa-figure figcaption {

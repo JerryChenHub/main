@@ -16,6 +16,7 @@ const contributions = [
         alt: 'Figure 2.1 showing an aircraft sensing cluster with fiber Bragg grating sensors and a piezoelectric transducer',
         width: 804,
         height: 588,
+        inset: [27, 21, 14, 19],
         displayWidth: 560,
         label: 'Figure 2.1',
         caption: 'The sensing concept pairs piezoelectric excitation with fiber Bragg grating measurements.',
@@ -33,6 +34,7 @@ const contributions = [
         alt: 'Section 2.2.1 and Table 2.1 comparing aircraft damage types, structural response, and data acquisition methods',
         width: 1986,
         height: 1292,
+        inset: [12, 18, 8, 14],
         displayWidth: 980,
         label: 'Table 2.1',
         caption: 'Damage mechanisms, structural response, and ways to generate representative data.',
@@ -50,6 +52,7 @@ const contributions = [
         alt: 'Figure A.2 connecting simulation and experimental data to sensor placement and GNN damage detection',
         width: 1982,
         height: 1176,
+        inset: [34, 22, 19, 10],
         displayWidth: 980,
         label: 'Figure A.2',
         caption: 'The proposed workflow connects simulation and experimental data with sensor placement and damage recognition.',
@@ -60,6 +63,7 @@ const contributions = [
         alt: 'Figure A.3 showing the proposed GNN branches for global damage detection and damage localization and classification',
         width: 1984,
         height: 860,
+        inset: [31, 19, 4, 12],
         displayWidth: 980,
         label: 'Figure A.3',
         caption: 'The proposed GNN framework separates global damage detection from localization and classification.',
@@ -68,10 +72,20 @@ const contributions = [
     ],
   },
 ];
+
+function figureStyle({ width, inset }: { width: number; inset: number[] }) {
+  const [, right, , left] = inset;
+  const visibleWidth = width - left - right;
+  const percent = (pixels: number) => `${(pixels / visibleWidth) * 100}%`;
+  return {
+    width: percent(width),
+    margin: inset.map((pixels) => percent(-pixels)).join(' '),
+  };
+}
 ---
 
 <SiteLayout
-  title="AIRSHIELD · NASA Blue Skies Competition"
+  title={nasaBlueSkies.title}
   description={nasaBlueSkies.summary}
   image={nasaBlueSkies.poster.image}
 >
@@ -81,10 +95,25 @@ const contributions = [
     </a>
 
     <header class="detail-header">
-      <h1>AIRSHIELD</h1>
-      <p class="detail-summary">
-        Detecting aircraft damage with onboard sensors and machine learning.
-      </p>
+      <h1>{nasaBlueSkies.title}</h1>
+      <div class="prose nasa-overview">
+        <p>
+          In 2026, NASA challenged university students to come up with new ways to make aircraft
+          maintenance safer, faster, and more affordable. Our team at UC Irvine was selected as
+          one of eight national finalists. We focused on damage that is hard to spot during
+          inspections. Technicians sometimes have to take apart sections of an airplane just
+          to reach a component. Even when its surface looks fine, damage can be hidden inside
+          the composite material.
+        </p>
+        <p>
+          We designed <strong>AIRSHIELD</strong>, a system that uses sensors installed on the
+          aircraft and machine learning to detect damage, locate it, and identify what kind of
+          damage occurred. The goal is to help maintenance crews know where to look before
+          taking the aircraft apart. We tested part of our design by dropping weights onto a
+          composite panel. Our fiber optic sensors detected impact damage that was barely
+          visible to the naked eye.
+        </p>
+      </div>
       <div class="link-row detail-actions">
         {nasaBlueSkies.links.map((link) => (
           <a
@@ -98,31 +127,21 @@ const contributions = [
       </div>
     </header>
 
-    <section class="nasa-section" aria-labelledby="nasa-overview-heading">
-      <div class="prose nasa-overview">
-        <h2 id="nasa-overview-heading">The idea</h2>
-        <p>
-          AIRSHIELD combines fiber optic sensors, piezoelectric transducers, and machine learning
-          to monitor aircraft structures. Our research, preliminary experiments, and cost analysis
-          supported its commercial potential.
-        </p>
-      </div>
-      <figure class="nasa-figure">
-        <a href={withBase(nasaBlueSkies.poster.image)} target="_blank" rel="noreferrer" aria-label="Open the AIRSHIELD poster at full size">
-          <img
-            src={withBase(nasaBlueSkies.poster.image)}
-            alt={nasaBlueSkies.poster.imageAlt}
-            width={nasaBlueSkies.poster.width}
-            height={nasaBlueSkies.poster.height}
-            loading="lazy"
-          />
-        </a>
-        <figcaption>
-          Our AIRSHIELD concept, from sensing to maintenance.{' '}
-          <a href="https://blueskies.nianet.org/2026-record/" target="_blank" rel="noreferrer">Competition record <span aria-hidden="true">↗</span></a>
-        </figcaption>
-      </figure>
-    </section>
+    <figure class="nasa-figure">
+      <a href={withBase(nasaBlueSkies.poster.image)} target="_blank" rel="noreferrer" aria-label="Open the AIRSHIELD poster at full size">
+        <img
+          src={withBase(nasaBlueSkies.poster.image)}
+          alt={nasaBlueSkies.poster.imageAlt}
+          width={nasaBlueSkies.poster.width}
+          height={nasaBlueSkies.poster.height}
+          loading="lazy"
+        />
+      </a>
+      <figcaption>
+        Our AIRSHIELD concept, from sensing to maintenance.{' '}
+        <a href="https://blueskies.nianet.org/2026-record/" target="_blank" rel="noreferrer">Competition record <span aria-hidden="true">↗</span></a>
+      </figcaption>
+    </figure>
 
     <section class="nasa-section" aria-labelledby="nasa-contribution-heading">
       <div class="prose nasa-overview">
@@ -142,6 +161,7 @@ const contributions = [
               <a href={withBase(figure.image)} target="_blank" rel="noreferrer" aria-label={`Open ${figure.label} at full size`}>
                 <img
                   src={withBase(figure.image)}
+                  style={figureStyle(figure)}
                   alt={figure.alt}
                   width={figure.width}
                   height={figure.height}
@@ -164,7 +184,7 @@ const contributions = [
       <div class="prose nasa-overview">
         <h2 id="nasa-presentation-heading">Presenting at NASA</h2>
         <p>
-          As one of eight national finalists, we presented at NASA Langley Research Center.
+          We presented AIRSHIELD at NASA Langley Research Center.
           Our team received $9,000 in research funding and won the Best Infographic Award.
         </p>
       </div>
