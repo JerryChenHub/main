@@ -47,6 +47,8 @@ export const socialLinks = [
   { label: 'Scholar', url: 'https://scholar.google.com/' },
 ];
 
+const nasaBlueSkiesNewsUrl = 'https://engineering.uci.edu/news/2026/june/blue_skies_award.php';
+
 export const nasaBlueSkies = {
   title: 'NASA Blue Skies Competition',
   summary:
@@ -56,7 +58,7 @@ export const nasaBlueSkies = {
   imageAlt: 'The UC Irvine AIRSHIELD team at the 2026 NASA Blue Skies Competition',
   imageWidth: 400,
   imageHeight: 300,
-  imageUrl: 'https://engineering.uci.edu/news/2026/6/uc-irvine-students-win-nasa-blue-skies-award',
+  imageUrl: nasaBlueSkiesNewsUrl,
   projectPage: 'projects/nasa_blue_skies/',
   poster: {
     image: 'media/nasa_blue_skies_poster.webp',
@@ -68,7 +70,7 @@ export const nasaBlueSkies = {
     { label: 'Report', url: 'reports/2026_NASA_Blue_Skies_Competition_Technical_Report.pdf' },
     {
       label: 'UCI News',
-      url: 'https://engineering.uci.edu/news/2026/6/uc-irvine-students-win-nasa-blue-skies-award',
+      url: nasaBlueSkiesNewsUrl,
     },
   ],
 };
