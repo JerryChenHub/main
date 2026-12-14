@@ -24,7 +24,7 @@ video:
   height: 1080
 ---
 
-The [Transportation Research Immersion Program (TRIP)](https://its.uci.edu/trip-program/) at UCI's Institute of Transportation Studies introduces undergraduate students to transportation research through a summer program guided by faculty mentors.
+The [Transportation Research Immersion Program (TRIP)](https://its.uci.edu/news/university-of-california-irvine-develops-successful-workforce-development-programs/) at UCI's Institute of Transportation Studies introduces undergraduate students to transportation research through a summer program guided by faculty mentors.
 
 I participated as a student researcher during the summer of 2026. My involvement with the program also gave me opportunities to share engineering with younger students and build connections with the local college community.
 

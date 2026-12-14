@@ -37,7 +37,7 @@ export const profile = {
   ],
   portrait: 'media/homepage_portrait.jpg',
   portraitAlt: 'Boyang (Jerry) Chen portrait',
-  updated: '13 March 2026',
+  updated: '14 December 2026',
 };
 
 export const socialLinks = [
@@ -87,7 +87,7 @@ export const uciLiquidRocket = {
   imageUrl: 'projects/uci_liquid_rocket/',
   projectPage: 'projects/uci_liquid_rocket/',
   links: [
-    { label: 'Link', url: 'https://www.rocket.eng.uci.edu/liquids/' },
+    { label: 'Liquids Team Website', url: 'https://www.rocket.eng.uci.edu/liquids/' },
   ],
 };
 
@@ -113,6 +113,7 @@ export const cessna162G = {
     'I modeled the Cessna I use for flight training in SolidWorks, using photos and measurements from the real aircraft. The assembly includes a rotating propeller, opening doors, and movable flight controls.',
   context: 'SolidWorks · Course CAD project',
   image: 'media/cessna_162_g/propeller_poster.webp',
+  imageInset: [184, 39, 196, 41],
   imageAlt: 'The yellow and white Cessna 162 CAD assembly shown in the propeller animation',
   imageWidth: 1920,
   imageHeight: 1080,

@@ -16,6 +16,7 @@ const research = defineCollection({
     title: z.string(),
     shortTitle: z.string(),
     summary: z.string(),
+    introduction: z.array(z.string()).optional(),
     authors: z.array(z.string()),
     venue: z.string(),
     year: z.number(),

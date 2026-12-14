@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import FittedImage from '../../components/FittedImage.astro';
 import { mae106Rover } from '../../data/site';
 
 const withBase = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
@@ -7,6 +8,7 @@ const media = (name: string) => withBase(`media/mae106_rover/${name}`);
 const cadViews = [
   {
     image: 'rover_cad.webp',
+    inset: [0, 0, 42, 0],
     alt: 'SolidWorks assembly of the rover with its tire air tank, chassis and wheels',
     caption: 'The full rover assembly.',
     width: 580,
@@ -14,6 +16,7 @@ const cadViews = [
   },
   {
     image: 'steering_cad.webp',
+    inset: [0, 0, 76, 0],
     alt: 'CAD view of the front wheel steering linkage',
     caption: 'The front steering linkage.',
     width: 1342,
@@ -21,6 +24,7 @@ const cadViews = [
   },
   {
     image: 'piston_cad.webp',
+    inset: [0, 0, 0, 0],
     alt: 'CAD detail of the angled pneumatic cylinder and its contact foot',
     caption: 'The piston and its contact foot.',
     width: 506,
@@ -36,7 +40,7 @@ const videos = [
 
 <SiteLayout title="Pneumatic Rover · MAE 106" description={mae106Rover.summary} image={mae106Rover.image}>
   <article class="detail-page shell rover-project">
-    <a class="back-link" href={withBase('#projects')}>
+    <a class="back-link" href={withBase('projects/')}>
       <span aria-hidden="true">←</span> All projects
     </a>
 
@@ -112,7 +116,7 @@ const videos = [
         {cadViews.map((view) => (
           <figure class="rover-figure">
             <a href={media(view.image)} target="_blank" rel="noreferrer" aria-label={`Open ${view.caption.toLowerCase().replace(/\.$/, '')} at full size`}>
-              <img src={media(view.image)} alt={view.alt} width={view.width} height={view.height} loading="lazy" />
+              <FittedImage inset={view.inset} src={media(view.image)} alt={view.alt} width={view.width} height={view.height} loading="lazy" />
             </a>
             <figcaption>{view.caption}</figcaption>
           </figure>
@@ -137,7 +141,7 @@ const videos = [
       </div>
       <figure class="rover-figure tuning-figure">
         <a href={media('control_tuning.webp')} target="_blank" rel="noreferrer" aria-label="Open the steering gain test chart at full size">
-          <img src={media('control_tuning.webp')} alt="Test chart comparing lateral error and the penalized error score for five proportional gains, with the lowest score at Kp 2.4" width="2160" height="1440" loading="lazy" />
+          <FittedImage inset={[48,33,45,29]} src={media('control_tuning.webp')} alt="Test chart comparing lateral error and the penalized error score for five proportional gains, with the lowest score at Kp 2.4" width="2160" height="1440" loading="lazy" />
         </a>
         <figcaption>Steering gain tests after a sharp turn. These 10 m tests were separate from the full competition course.</figcaption>
       </figure>
@@ -160,7 +164,7 @@ const videos = [
   .overview-copy p, .section-copy p, .role-summary p { color: var(--muted); }
   .overview-copy p:last-child, .section-copy p:last-child, .role-summary p { margin-bottom: 0; }
   .rover-figure { min-width: 0; margin: 0; }
-  .rover-figure img, .rover-figure video { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; }
+  .rover-figure img, .rover-figure video { width: 100%; height: auto; border-radius: 3px; }
   .rover-figure a { display: block; }
   .rover-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 24px 0; padding: 18px 0; border-block: 1px solid var(--line); }
@@ -174,8 +178,7 @@ const videos = [
   .role-summary p { max-width: 760px; font-size: 15px; }
   .testing-section { margin-top: 30px; }
   .testing-section h2 { margin-bottom: 16px; font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 500; }
-  .cad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
-  .cad-grid img { aspect-ratio: 1; object-fit: contain; background: #fff; padding: 12px; }
+  .cad-grid { display: grid; grid-template-columns: 0.69fr 2.13fr 0.56fr; gap: 24px; margin-top: 28px; }
   .tuning-figure { max-width: 780px; margin-top: 28px; }
   .supporting-materials { margin-top: 36px; padding-block: 16px; border-block: 1px solid var(--line); color: var(--muted); font-size: 13px; }
   .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -186,8 +189,8 @@ const videos = [
     .overview-grid { grid-template-columns: 1fr; }
     .rover-photo { max-width: 480px; }
     .role-summary { grid-template-columns: 1fr; gap: 10px; padding-block: 16px; }
-    .cad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
-    .cad-grid .rover-figure:first-child { grid-column: 1 / -1; max-width: 340px; width: 100%; justify-self: center; }
+    .cad-grid { grid-template-columns: 0.69fr 0.56fr; gap: 24px 16px; }
+    .cad-grid .rover-figure:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
     .video-grid { grid-template-columns: 1fr; max-width: 440px; }
   }
 </style>

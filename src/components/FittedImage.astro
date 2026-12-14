@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'img'> {
+  width: number | string;
+  height: number | string;
+  inset: readonly number[];
+  blend?: boolean;
+}
+
+const { width, height, inset, blend = true, ...attributes } = Astro.props;
+const [, right, , left] = inset;
+const visibleWidth = Number(width) - left - right;
+const percent = (pixels: number) => `${(pixels / visibleWidth) * 100}%`;
+---
+
+<span class:list={['fitted-image', { blend }]}>
+  <img
+    {...attributes}
+    width={width}
+    height={height}
+    style={{
+      width: percent(Number(width)),
+      margin: inset.map((pixels) => percent(-pixels)).join(' '),
+    }}
+  />
+</span>
+
+<style>
+  .fitted-image { display: block; overflow: hidden; }
+  .blend { mix-blend-mode: multiply; }
+  .fitted-image img { display: block; max-width: none; height: auto; aspect-ratio: auto; }
+</style>

@@ -1,8 +1,9 @@
 ---
 import type { projects } from '../data/site';
+import FittedImage from './FittedImage.astro';
 
 interface Props {
-  project: (typeof projects)[number];
+  project: (typeof projects)[number] & { imageInset?: number[] };
   heading?: 'h2' | 'h3';
 }
 
@@ -20,12 +21,13 @@ const externalImageLink = project.imageUrl?.startsWith('http');
     rel={externalImageLink ? 'noreferrer' : undefined}
     aria-label={project.imageUrl ? `View ${project.title} ${externalImageLink ? 'news' : 'project page'}` : undefined}
   >
-    <img
+    <FittedImage
+      inset={project.imageInset ?? [0, 0, 0, 0]}
+      blend={false}
       src={withBase(project.image)}
       alt={project.imageAlt}
       width={project.imageWidth}
       height={project.imageHeight}
-      style={`aspect-ratio: ${project.imageWidth} / ${project.imageHeight}`}
       loading="lazy"
     />
   </Media>

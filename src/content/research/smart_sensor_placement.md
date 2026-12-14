@@ -16,7 +16,7 @@ imageFit: "contain"
 detailImage: "media/smart_sensor_damage_comparison.webp"
 detailImageAlt: "Comparison of simulated strain contours for an undamaged aircraft structure and a damaged case with stiffness reduction ratio r E equal to 0.7"
 detailImageCaption: "Simulated strain response for undamaged and damaged structural cases. The marked regions show how local stiffness loss changes the strain field."
-projectPage: "projects/smart_sensor_placement/"
+projectPage: "research/smart_sensor_placement/"
 links:
   - label: Paper
     url: https://arc.aiaa.org/doi/abs/10.2514/6.2026-4678

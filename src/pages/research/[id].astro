@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ResearchImage from '../../components/ResearchImage.astro';
 import { profile } from '../../data/site';
 
 export async function getStaticPaths() {
@@ -36,7 +37,11 @@ const DetailImageWrapper = entry.data.detailImageLink ? 'a' : 'div';
         <span>{entry.data.venue}</span>
       </div>
       <h1>{entry.data.title}</h1>
-      <p class="detail-summary">{entry.data.summary}</p>
+      {entry.data.introduction?.length ? (
+        entry.data.introduction.map((paragraph) => <p class="detail-intro">{paragraph}</p>)
+      ) : (
+        <p class="detail-summary">{entry.data.summary}</p>
+      )}
       <p class="detail-authors">
         {entry.data.authors.map((author, index) => (
           <>
@@ -47,7 +52,7 @@ const DetailImageWrapper = entry.data.detailImageLink ? 'a' : 'div';
       </p>
       {entry.data.award && <p class="award detail-award">{entry.data.award}</p>}
       <div class="link-row detail-actions">
-        {entry.data.projectPage && (
+        {entry.data.projectPage && entry.data.projectPage !== `research/${entry.id}/` && (
           <a href={withBase(entry.data.projectPage)}>
             Project Page<span aria-hidden="true">↗</span>
           </a>
@@ -66,12 +71,10 @@ const DetailImageWrapper = entry.data.detailImageLink ? 'a' : 'div';
         target={entry.data.imageLink ? '_blank' : undefined}
         rel={entry.data.imageLink ? 'noreferrer' : undefined}
       >
-        <img
-          class:list={{ mediaContain: entry.data.imageFit === 'contain' }}
-          src={withBase(entry.data.image)}
+<ResearchImage
+          fit={entry.data.imageFit}
+          image={entry.data.image}
           alt={entry.data.imageAlt}
-          width="1280"
-          height="800"
         />
       </ImageWrapper>
       {entry.data.imageCaption && <figcaption>{entry.data.imageCaption}</figcaption>}
@@ -144,7 +147,7 @@ const DetailImageWrapper = entry.data.detailImageLink ? 'a' : 'div';
   .detail-figure a,
   .research-architecture a,
   .research-gallery a { display: block; }
-  .detail-media figcaption { padding: 14px 18px; background: white; }
+  .detail-media figcaption { margin-top: 14px; }
   .detail-media figcaption,
   .research-architecture figcaption,
   .research-gallery figcaption { color: var(--muted); font-size: 13px; line-height: 1.55; }
@@ -154,6 +157,7 @@ const DetailImageWrapper = entry.data.detailImageLink ? 'a' : 'div';
   .architecture-grid,
   .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .architecture-grid { align-items: start; }
+  .architecture-grid img { mix-blend-mode: multiply; }
   .architecture-grid figure,
   .gallery-grid figure { margin: 0; }
   .architecture-grid img,

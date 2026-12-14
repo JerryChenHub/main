@@ -2,6 +2,9 @@
 title: "Tensor Featured Neural Network in a GNN Framework"
 shortTitle: "TFENN in a GNN Framework"
 summary: "I am exploring whether tensor featured neurons in a graph neural network can improve force prediction in coarse grained molecular dynamics."
+introduction:
+  - Simulating the motion of every atom in a large molecular system can be computationally expensive. One way to simplify the problem is to represent groups of atoms as larger particles. This is called coarse graining. The challenge is to accurately predict the forces between these particles while retaining important information about their molecular structure.
+  - My independent research explores how neural networks can use the geometry and orientation of molecules to improve these force predictions. I developed a graph neural network using tensor featured neurons and tested it on liquid benzene and a range of other examples.
 authors:
   - Boyang Chen
 venue: "Computational Mechanics Laboratory"

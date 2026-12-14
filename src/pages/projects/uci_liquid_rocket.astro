@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import FittedImage from '../../components/FittedImage.astro';
 import { uciLiquidRocket } from '../../data/site';
 
 const withBase = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
@@ -8,7 +9,7 @@ const media = (name: string) => withBase(`media/uci_liquid_rocket/${name}.webp`)
 
 <SiteLayout title={uciLiquidRocket.title} description={uciLiquidRocket.summary} image={uciLiquidRocket.image}>
   <article class="detail-page shell rocket-project">
-    <a class="back-link" href={withBase('#projects')}>
+    <a class="back-link" href={withBase('projects/')}>
       <span aria-hidden="true">←</span> All projects
     </a>
 
@@ -24,7 +25,7 @@ const media = (name: string) => withBase(`media/uci_liquid_rocket/${name}.webp`)
       </p>
       <div class="link-row detail-actions">
         <a href={uciLiquidRocket.links[0].url} target="_blank" rel="noreferrer">
-          Link<span aria-hidden="true">↗</span>
+          {uciLiquidRocket.links[0].label}<span aria-hidden="true">↗</span>
         </a>
       </div>
     </header>
@@ -48,7 +49,7 @@ const media = (name: string) => withBase(`media/uci_liquid_rocket/${name}.webp`)
 
       <figure class="rocket-figure model-figure">
         <a href={media('cfd_model')} target="_blank" rel="noreferrer" aria-label="View the simplified CFD model at full size">
-          <img src={media('cfd_model')} alt="A rendering of my simplified rocket geometry for CFD, including the external pipe and camera" width="1800" height="750" loading="lazy" />
+          <FittedImage inset={[93,11,166,16]} blend={false} src={media('cfd_model')} alt="A rendering of my simplified rocket geometry for CFD, including the external pipe and camera" width="1800" height="750" loading="lazy" />
         </a>
         <figcaption>
           My simplified rocket model for CFD, rendered from the STEP geometry.
@@ -126,7 +127,7 @@ const media = (name: string) => withBase(`media/uci_liquid_rocket/${name}.webp`)
         </figure>
         <figure class="rocket-figure" id="ecu-heading">
           <a href={media('ecu_case_render')} target="_blank" rel="noreferrer" aria-label="View the refined ECU enclosure at full size">
-            <img src={media('ecu_case_render')} alt="ECU enclosure with internal electronics, cables routed through the side openings, and a separate lid" width="2160" height="1440" loading="lazy" />
+            <FittedImage inset={[60,80,60,80]} blend={false} src={media('ecu_case_render')} alt="ECU enclosure with internal electronics, cables routed through the side openings, and a separate lid" width="2160" height="1440" loading="lazy" />
           </a>
           <figcaption>ECU enclosure, visualized from my early draft in SolidWorks.</figcaption>
         </figure>
@@ -204,7 +205,6 @@ const media = (name: string) => withBase(`media/uci_liquid_rocket/${name}.webp`)
   .rocket-figure video {
     width: 100%;
     height: auto;
-    border: 1px solid var(--line);
     border-radius: 3px;
   }
 
@@ -251,7 +251,7 @@ const media = (name: string) => withBase(`media/uci_liquid_rocket/${name}.webp`)
 
   .cad-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1.68fr 1.5fr;
     gap: clamp(12px, 3vw, 24px);
     max-width: 680px;
     margin-top: 24px;
@@ -262,13 +262,6 @@ const media = (name: string) => withBase(`media/uci_liquid_rocket/${name}.webp`)
     margin: 0;
   }
 
-  .cad-grid img {
-    aspect-ratio: 3 / 2;
-    height: auto;
-    object-fit: contain;
-    background: #fff;
-  }
-
   .photo-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -276,6 +269,8 @@ const media = (name: string) => withBase(`media/uci_liquid_rocket/${name}.webp`)
   }
 
   @media (max-width: 600px) {
+    .cad-grid { grid-template-columns: 1fr; gap: 24px; }
+
     .photo-grid {
       grid-template-columns: 1fr;
       gap: 4px;

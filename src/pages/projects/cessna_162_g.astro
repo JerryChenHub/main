@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import FittedImage from '../../components/FittedImage.astro';
 import { cessna162G } from '../../data/site';
 
 const base = import.meta.env.BASE_URL;
@@ -55,7 +56,7 @@ const animations = [
 
     <figure class="aircraft-figure hero-figure">
       <a href={media('assembly_side.webp')} target="_blank" rel="noreferrer" aria-label="Open the aircraft side view at full size">
-        <img src={media('assembly_side.webp')} alt="Side view of the completed yellow and white Cessna 162 model, with N7030B markings, cabin details, and landing gear" width="2044" height="859" fetchpriority="high" />
+        <FittedImage inset={[45,12,150,54]} blend={false} src={media('assembly_side.webp')} alt="Side view of the completed yellow and white Cessna 162 model, with N7030B markings, cabin details, and landing gear" width="2044" height="859" fetchpriority="high" />
       </a>
       <figcaption>The completed model, with the N7030B markings and paint scheme of the aircraft I fly.</figcaption>
     </figure>
@@ -132,7 +133,7 @@ const animations = [
       </div>
       <figure class="aircraft-figure">
         <a href={media('propeller_stress.webp')} target="_blank" rel="noreferrer" aria-label="Open the propeller stress result from the report">
-          <img src={media('propeller_stress.webp')} alt="Propeller von Mises stress plot from the course report showing the applied pressure load and material yield strength marker" width="1005" height="490" loading="lazy" />
+          <FittedImage inset={[0,0,24,0]} src={media('propeller_stress.webp')} alt="Propeller von Mises stress plot from the course report showing the applied pressure load and material yield strength marker" width="1005" height="490" loading="lazy" />
         </a>
         <figcaption>The constant pressure load case shown in the course final report.</figcaption>
       </figure>
@@ -145,7 +146,7 @@ const animations = [
   .detail-summary { max-width: 760px; }
   .aircraft-figure { min-width: 0; margin: 0; }
   .aircraft-figure a { display: block; }
-  .aircraft-figure img, .aircraft-figure video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; }
+  .aircraft-figure img, .aircraft-figure video { display: block; width: 100%; height: auto; border-radius: 3px; }
   .aircraft-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .hero-figure { margin-top: 36px; }
   .project-section { margin-top: clamp(44px, 7vw, 68px); }
@@ -155,7 +156,6 @@ const animations = [
   .overview-grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
   .overview-grid .section-copy, .modeling-copy { max-width: 760px; }
   .reference-figure { max-width: 760px; }
-  .reference-figure img { background: white; }
   .assembly-figure { max-width: 840px; margin-top: 28px; }
   .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-top: 28px; }
   .video-figure h3 { margin-bottom: 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 23px; font-weight: 500; line-height: 1.3; }

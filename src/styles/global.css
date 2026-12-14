@@ -270,21 +270,25 @@ h1 {
   border-radius: 2px;
 }
 
-.work-media img,
-.project-media img {
+.work-media img:not(.mediaContain) {
   width: 100%;
   aspect-ratio: 8 / 5;
   object-fit: cover;
   transition: transform 240ms ease;
 }
 
-.work-media img.mediaContain,
-.detail-media img.mediaContain {
-  object-fit: contain;
-  background: white;
+.work-media:has(.mediaContain),
+.detail-media:has(.mediaContain) {
+  background: transparent;
 }
 
-.work-card:hover .work-media img {
+img.mediaContain {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.work-card:hover .work-media img:not(.mediaContain) {
   transform: scale(1.018);
 }
 
@@ -400,12 +404,6 @@ h1 {
 
 .nasa-contribution-part .nasa-figure > a {
   display: block;
-  overflow: hidden;
-  mix-blend-mode: multiply;
-}
-
-.nasa-contribution-part .nasa-figure img {
-  max-width: none;
 }
 
 .nasa-figure figcaption {
@@ -494,6 +492,12 @@ h1 {
   line-height: 1.5;
 }
 
+.detail-intro {
+  max-width: 760px;
+  margin-bottom: 20px;
+  line-height: 1.78;
+}
+
 .detail-authors {
   max-width: 760px;
   margin-bottom: 8px;
@@ -515,7 +519,7 @@ h1 {
   border-radius: 3px;
 }
 
-.detail-media img {
+.detail-media img:not(.mediaContain) {
   width: 100%;
   max-height: 620px;
   aspect-ratio: 8 / 5;
@@ -551,7 +555,7 @@ h1 {
 .detail-figure img {
   width: 100%;
   height: auto;
-  background: white;
+  mix-blend-mode: multiply;
   border-radius: 3px;
 }
 

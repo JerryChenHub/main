@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ResearchImage from '../../components/ResearchImage.astro';
 import { profile } from '../../data/site';
 
 const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
@@ -33,12 +34,10 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
               aria-label={`Read ${item.data.title}`}
             />
             <div class="work-media">
-              <img
-                class:list={{ mediaContain: item.data.imageFit === 'contain' }}
-                src={withBase(item.data.image)}
+<ResearchImage
+                fit={item.data.imageFit}
+                image={item.data.image}
                 alt={item.data.imageAlt}
-                width="720"
-                height="450"
               />
             </div>
             <div class="work-copy">

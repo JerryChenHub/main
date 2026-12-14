@@ -1,0 +1,25 @@
+---
+import FittedImage from './FittedImage.astro';
+
+interface Props {
+  image: string;
+  alt: string;
+  fit?: 'contain' | 'cover';
+  loading?: 'eager' | 'lazy';
+}
+
+const { image, alt, fit, loading } = Astro.props;
+const src = `${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`;
+const figures: Record<string, { width: number; height: number; inset: number[] }> = {
+  'media/smart_sensor_placement_system.webp': { width: 910, height: 393, inset: [6, 14, 13, 34] },
+  'media/propeller_scaling_poster.webp': { width: 2400, height: 1698, inset: [0, 0, 0, 0] },
+  'media/tfenn_gnn/force_benchmark.png': { width: 1946, height: 1253, inset: [29, 14, 18, 14] },
+};
+const figure = figures[image];
+---
+
+{fit === 'contain' && figure ? (
+  <FittedImage {...figure} class="mediaContain" {src} {alt} {loading} />
+) : (
+  <img class:list={{ mediaContain: fit === 'contain' }} {src} {alt} {loading} width="720" height="450" />
+)}

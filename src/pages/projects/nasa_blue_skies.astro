@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import FittedImage from '../../components/FittedImage.astro';
 import { nasaBlueSkies } from '../../data/site';
 
 const base = import.meta.env.BASE_URL;
@@ -72,16 +73,6 @@ const contributions = [
     ],
   },
 ];
-
-function figureStyle({ width, inset }: { width: number; inset: number[] }) {
-  const [, right, , left] = inset;
-  const visibleWidth = width - left - right;
-  const percent = (pixels: number) => `${(pixels / visibleWidth) * 100}%`;
-  return {
-    width: percent(width),
-    margin: inset.map((pixels) => percent(-pixels)).join(' '),
-  };
-}
 ---
 
 <SiteLayout
@@ -90,7 +81,7 @@ function figureStyle({ width, inset }: { width: number; inset: number[] }) {
   image={nasaBlueSkies.poster.image}
 >
   <article class="detail-page shell nasa-project">
-    <a class="back-link" href={withBase('#projects')}>
+    <a class="back-link" href={withBase('projects/')}>
       <span aria-hidden="true">←</span> All projects
     </a>
 
@@ -159,9 +150,9 @@ function figureStyle({ width, inset }: { width: number; inset: number[] }) {
           {contribution.figures.map((figure) => (
             <figure class="nasa-figure" style={`max-width: ${figure.displayWidth}px`}>
               <a href={withBase(figure.image)} target="_blank" rel="noreferrer" aria-label={`Open ${figure.label} at full size`}>
-                <img
+                <FittedImage
                   src={withBase(figure.image)}
-                  style={figureStyle(figure)}
+                  inset={figure.inset}
                   alt={figure.alt}
                   width={figure.width}
                   height={figure.height}

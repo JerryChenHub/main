@@ -1,4 +1,6 @@
 ---
+import FittedImage from './FittedImage.astro';
+
 interface Props {
   id: string;
   label: string;
@@ -7,19 +9,24 @@ interface Props {
   alt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  inset?: number[];
   ratio?: string;
   kind?: 'Photo' | 'CAD render' | 'PCB render' | 'Figure';
   wide?: boolean;
 }
 
-const { id, label, caption, image, alt, imageWidth, imageHeight, ratio = '3 / 2', kind = 'Photo', wide = false } = Astro.props;
+const { id, label, caption, image, alt, imageWidth, imageHeight, inset, ratio = '3 / 2', kind = 'Photo', wide = false } = Astro.props;
 const withBase = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 ---
 
 <figure class="image-slot" data-image-slot={id} style={`--image-ratio: ${wide ? '16 / 9' : ratio}`}>
   {image ? (
     <a href={withBase(image)} target="_blank" rel="noreferrer" aria-label={`Open ${label} at full size`}>
-      <img src={withBase(image)} alt={alt ?? label} width={imageWidth} height={imageHeight} loading="lazy" />
+      {inset && imageWidth && imageHeight ? (
+        <FittedImage src={withBase(image)} alt={alt ?? label} width={imageWidth} height={imageHeight} inset={inset} blend={kind === 'Figure'} loading="lazy" />
+      ) : (
+        <img src={withBase(image)} alt={alt ?? label} width={imageWidth} height={imageHeight} loading="lazy" />
+      )}
     </a>
   ) : (
     <div class:list={['image-placeholder', { wide }]} role="img" aria-label={`${label}: ${kind.toLowerCase()} to come`}>

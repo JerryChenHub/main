@@ -14,12 +14,15 @@ const media = (name: string) => withBase(`media/structural_health_monitoring/${n
 
     <header class="detail-header">
       <h1>{project.title}</h1>
-      <p class="detail-summary">Building a composite wing and collecting data in flight.</p>
-      <p class="intro-copy">
-        In summer 2026, our team built a blended wing body (BWB) wing and carried out
-        flight tests to collect data for structural health monitoring. I contributed
-        to the wing's fabrication, onboard sensor and controller setup, and analysis
-        of the flight data.
+      <p class="detail-intro">
+        How can we tell if an aircraft structure has been damaged while it is flying?
+        One approach is to use onboard sensors to monitor how the structure responds to
+        loads during flight. Changes in these measurements could help us identify potential damage.
+      </p>
+      <p class="detail-intro">
+        In summer 2026, our team built a composite wing for a blended wing body aircraft
+        and conducted flight tests to collect data for this research. I helped fabricate
+        the wing, set up the onboard sensors and controller, and analyze the flight data.
       </p>
     </header>
 
@@ -98,15 +101,13 @@ const media = (name: string) => withBase(`media/structural_health_monitoring/${n
 <style>
   .back-link { margin-bottom: 42px; }
   .detail-header h1 { max-width: 900px; font-size: clamp(38px, 5.6vw, 62px); line-height: 1.08; }
-  .detail-summary { margin-bottom: 18px; }
-  .intro-copy { max-width: 740px; color: var(--muted); }
   .flight-section { margin-top: 40px; }
   .flight-section h2, .section-copy h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
   .flight-section h2 { margin-bottom: 18px; font-size: 28px; }
   .section-copy h2 { margin-bottom: 20px; font-size: clamp(28px, 3.8vw, 36px); }
   .wing-figure { min-width: 0; margin: 0; }
   .wing-figure a { display: block; }
-  .wing-figure img, .wing-figure video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; }
+  .wing-figure img, .wing-figure video { display: block; width: 100%; height: auto; border-radius: 3px; }
   .wing-figure video { aspect-ratio: 16 / 9; background: var(--ink); }
   .wing-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .build-section { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 64px); align-items: center; margin-top: clamp(48px, 7vw, 76px); }
