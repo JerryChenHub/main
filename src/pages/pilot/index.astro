@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import VideoGallery from '../../components/VideoGallery.astro';
+import { profile } from '../../data/site';
+
+const flights = [
+  { id: 'first_solo', title: 'First Solo', portrait: true },
+];
+---
+
+<SiteLayout
+  title="Student Pilot"
+  description={`Flight videos by ${profile.name}, including his first solo in Van Nuys, California.`}
+  image="media/pilot/first_solo.jpg"
+  showHeader={false}
+  showFooter={false}
+>
+  <VideoGallery folder="pilot" columns={4} videos={flights} />
+</SiteLayout>

@@ -30,7 +30,9 @@ export const profile = {
       },
     ],
     [
-      { text: 'I am a student pilot and I play ' },
+      { text: 'I am a ' },
+      { text: 'student pilot', url: 'pilot/' },
+      { text: ' and I play ' },
       { text: 'piano', url: 'piano/' },
       { text: '.' },
     ],
@@ -44,7 +46,7 @@ export const socialLinks = [
   { label: 'Email', url: 'mailto:boyangc4@uci.edu' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/7871jka293/' },
   { label: 'GitHub', url: 'https://github.com/JerryChenHub' },
-  { label: 'Scholar', url: 'https://scholar.google.com/' },
+  { label: 'Scholar', url: 'https://scholar.google.com/citations?user=MpEfS5AAAAAJ&hl=en' },
 ];
 
 const nasaBlueSkiesNewsUrl = 'https://engineering.uci.edu/news/2026/june/blue_skies_award.php';

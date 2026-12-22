@@ -1,0 +1,82 @@
+---
+interface Props {
+  title?: string;
+  columns?: 2 | 4;
+  folder: string;
+  videos: {
+    id: string;
+    title: string;
+    label?: string;
+    version?: number;
+    portrait?: boolean;
+  }[];
+}
+
+const { title, columns = 2, folder, videos } = Astro.props;
+const VideoHeading = title ? 'h2' : 'h1';
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="shell gallery" data-columns={columns}>
+  <header class:list={{ titled: title }}>
+    <a class="home-link" href={base}>Home</a>
+    {title && <h1>{title}</h1>}
+  </header>
+
+  <div class="videos">
+    {videos.map((video, index) => {
+      const path = `${base}media/${folder}/${video.id}`;
+      const version = video.version ? `?v=${video.version}` : '';
+      const src = `${path}.mp4${version}`;
+      return (
+        <section aria-labelledby={`${video.id}_title`}>
+          <VideoHeading class="video-title" id={`${video.id}_title`}>{video.title}</VideoHeading>
+          <video
+            class:list={{ vertical: video.portrait }}
+            controls
+            playsinline
+            preload={video.portrait && index === 0 ? 'metadata' : 'none'}
+            poster={`${path}.jpg${version}`}
+            width={video.portrait ? 720 : 1280}
+            height={video.portrait ? 1280 : 720}
+            aria-label={video.label ?? video.title}
+          >
+            <source src={src} type="video/mp4" />
+            <p>Your browser cannot play this video. <a href={src}>Watch {video.title}</a>.</p>
+          </video>
+        </section>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  const players = document.querySelectorAll<HTMLVideoElement>('.videos video');
+  players.forEach((player) => {
+    player.addEventListener('play', () => {
+      players.forEach((other) => {
+        if (other !== player) other.pause();
+      });
+    });
+  });
+</script>
+
+<style>
+  .gallery { padding-block: clamp(36px, 6vw, 68px) clamp(60px, 8vw, 100px); }
+  .titled { margin-bottom: clamp(40px, 6vw, 64px); }
+  .home-link { display: inline-block; margin-bottom: 36px; color: var(--muted); font-size: 14px; }
+  header h1 { margin-bottom: 0; font-size: clamp(32px, 5vw, 56px); letter-spacing: 0; line-height: 1.3; }
+  .videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 20px; }
+  section { display: grid; grid-template-rows: subgrid; grid-row: span 2; min-width: 0; }
+  .video-title { margin-bottom: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(25px, 3vw, 30px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; }
+  video { display: block; width: 100%; height: auto; background: #111; border-radius: 3px; }
+  video.vertical { max-width: calc((100svh - 96px) * 9 / 16); }
+  @media (min-width: 1080px) {
+    .gallery[data-columns="4"] { width: min(92%, 1680px); }
+    .gallery[data-columns="4"] .videos { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; }
+  }
+  @media (max-width: 600px) {
+    .videos { grid-template-columns: 1fr; row-gap: 36px; }
+    section { grid-template-rows: auto auto; grid-row: auto; gap: 20px; }
+  }
+</style>

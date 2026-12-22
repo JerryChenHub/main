@@ -8,11 +8,12 @@ interface Props {
   active?: 'home' | 'research' | 'mentorship';
   image?: string;
   noindex?: boolean;
+  showHeader?: boolean;
   showBrand?: boolean;
   showFooter?: boolean;
 }
 
-const { title, description, active, image, noindex = false, showBrand = true, showFooter = true } = Astro.props;
+const { title, description, active, image, noindex = false, showHeader = true, showBrand = true, showFooter = true } = Astro.props;
 const pageTitle = title ? `${title} · ${profile.name}` : profile.name;
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
@@ -44,26 +45,28 @@ const socialImage = new URL(withBase(image ?? profile.portrait), Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="shell header-inner" style={!showBrand ? 'justify-content: flex-end;' : undefined}>
-        {showBrand && (
-          <a class="brand" href={withBase('')} aria-label={`${profile.name} home`}>
-            {profile.name}
-          </a>
-        )}
-        <nav class="main-nav" aria-label="Primary navigation">
-          <a href={withBase('')} aria-current={active === 'home' ? 'page' : undefined}>Home</a>
-          <a
-            href={withBase('research/')}
-            aria-current={active === 'research' ? 'page' : undefined}>Research</a
-          >
-          <a
-            href={withBase('mentorship/')}
-            aria-current={active === 'mentorship' ? 'page' : undefined}>Mentorship</a
-          >
-        </nav>
-      </div>
-    </header>
+    {showHeader && (
+      <header class="site-header">
+        <div class="shell header-inner" style={!showBrand ? 'justify-content: flex-end;' : undefined}>
+          {showBrand && (
+            <a class="brand" href={withBase('')} aria-label={`${profile.name} home`}>
+              {profile.name}
+            </a>
+          )}
+          <nav class="main-nav" aria-label="Primary navigation">
+            <a href={withBase('')} aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+            <a
+              href={withBase('research/')}
+              aria-current={active === 'research' ? 'page' : undefined}>Research</a
+            >
+            <a
+              href={withBase('mentorship/')}
+              aria-current={active === 'mentorship' ? 'page' : undefined}>Mentorship</a
+            >
+          </nav>
+        </div>
+      </header>
+    )}
 
     <main id="main">
       <slot />
