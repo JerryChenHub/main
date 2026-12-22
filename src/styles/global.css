@@ -173,6 +173,14 @@ h1 {
   border-radius: 3px;
   object-fit: cover;
   filter: saturate(0.86) contrast(1.02);
+  transform: scale(1.2);
+  transform-origin: right center;
+}
+
+@media (max-width: 900px) {
+  .portrait {
+    transform-origin: 80% center;
+  }
 }
 
 .link-row {
@@ -235,20 +243,26 @@ h1 {
 }
 
 .home-research .section-heading h2,
-#projects .section-heading h2 {
+#projects .section-heading h2,
+.home-mentorship .section-heading h2 {
   font-size: clamp(32px, 4vw, 42px);
 }
 
-.work-list {
+.research-index .work-list {
   border-top: 1px solid var(--line);
+}
+
+.work-card,
+.project-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 300px) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 66px);
+  align-items: center;
 }
 
 .work-card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
-  gap: clamp(26px, 5vw, 54px);
-  padding-block: 30px;
+  padding-block: 32px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -265,7 +279,6 @@ h1 {
 .work-media,
 .project-media {
   overflow: hidden;
-  align-self: start;
   background: var(--accent-soft);
   border-radius: 2px;
 }
@@ -303,12 +316,9 @@ img.mediaContain {
   line-height: 1.22;
 }
 
-.work-copy h2 {
-  margin-bottom: 10px;
-}
-
 .home-research .work-copy h3,
-#projects .project-copy h3 {
+#projects .project-copy h3,
+.home-mentorship .work-copy h3 {
   font-size: clamp(20px, 2.4vw, 25px);
 }
 
@@ -347,15 +357,20 @@ img.mediaContain {
   margin-top: 18px;
 }
 
-.compact-heading {
+.home-research .section-heading,
+.compact-heading,
+.home-mentorship .section-heading {
   margin-bottom: 36px;
 }
 
-.project-row {
-  display: grid;
-  grid-template-columns: minmax(180px, 300px) minmax(0, 1fr);
-  gap: clamp(28px, 6vw, 66px);
-  align-items: center;
+.home-research .work-card:first-child,
+.home-mentorship .work-card:first-child {
+  padding-top: 0;
+}
+
+.home-research .work-card:last-child,
+.home-mentorship .work-card:last-child {
+  padding-bottom: 0;
 }
 
 .project-row + .project-row {
@@ -608,14 +623,14 @@ img.mediaContain {
     width: min(56vw, 220px);
   }
 
+  .portrait {
+    transform-origin: left 70%;
+  }
+
   .work-card,
   .project-row {
     grid-template-columns: 1fr;
     gap: 22px;
-  }
-
-  .work-media {
-    width: min(100%, 420px);
   }
 
   .section-heading {
@@ -644,31 +659,6 @@ img.mediaContain {
   padding-block: clamp(32px, 4vw, 48px);
 }
 
-.home-mentorship .section-heading h2 {
-  font-size: clamp(32px, 4vw, 42px);
-}
-
-.home-mentorship .section-heading {
-  margin-bottom: 24px;
-}
-
-.home-mentorship .mentorship-card {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-.home-mentorship .mentorship-card + .mentorship-card {
-  margin-top: 24px;
-}
-
-.home-mentorship .mentorship-card:not(:last-child) {
-  padding-bottom: 24px;
-}
-
-.mentorship-card {
-  align-items: center;
-}
-
 .mentorship-card .work-media img {
   aspect-ratio: 4 / 3;
 }
@@ -684,10 +674,6 @@ img.mediaContain {
 
 .mentorship-index {
   padding-top: 0;
-}
-
-.mentorship-index .work-list {
-  border-top: 0;
 }
 
 .mentorship-header h1 {
